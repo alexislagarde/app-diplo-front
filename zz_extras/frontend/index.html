@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Configuración básica del documento -->
+  <meta charset="UTF-8">
+
+  <!-- Título que aparece en la pestaña del navegador -->
+  <title>Monitoreo de Equipos</title>
+
+  <!-- Archivo de estilos -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+<!-- Título principal de la aplicación -->
+<h1>Monitoreo de Equipos</h1>
+
+<!-- Menú de navegación
+     Cada botón muestra una sección distinta -->
+<nav>
+  <button onclick="mostrar('lugares')">Lugares</button>
+  <button onclick="mostrar('equipos')">Equipos</button>
+  <button onclick="mostrar('temperaturas')">Temperaturas</button>
+</nav>
+
+<!-- Secciones principales
+     Se llenan dinámicamente desde JavaScript -->
+<section id="lugares" class="panel"></section>
+<section id="equipos" class="panel"></section>
+<section id="temperaturas" class="panel"></section>
+
+<!-- Archivos JavaScript
+     IMPORTANTE: se cargan al final -->
+<script src="js/data.js"></script>
+<script src="js/lugares.js"></script>
+<script src="js/equipos.js"></script>
+<script src="js/temperaturas.js"></script>
+
+<script>
+  // Función para mostrar una sección y ocultar las demás
+  function mostrar(id) {
+    document.querySelectorAll('.panel').forEach(panel => {
+      panel.style.display = 'none';
+    });
+    document.getElementById(id).style.display = 'block';
+  }
+
+  // Inicialización de la aplicación
+  // Se muestra la sección de lugares y se cargan los datos
+  mostrar('lugares');
+  cargarLugares();
+  cargarEquipos();
+  cargarTemperaturas();
+</script>
+
+</body>
+</html>
+
